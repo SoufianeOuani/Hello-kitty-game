@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Kawaii Cat Run</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+      <div id="hud" class="ui-layer hidden">
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <span id="score-display" class="hud-val">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">COINS</span>
+          <span id="coin-display" class="hud-val">🪙 0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">HIGH</span>
+          <span id="hud-high-display" class="hud-val">0</span>
+        </div>
+        <div id="powerup-status" class="hud-powerup-bar"></div>
+        <button id="btn-pause-toggle" class="btn-icon" aria-label="Pause">
+          ⏸
+        </button>
+      </div>
+
+      <div id="screen-start" class="ui-layer ui-menu">
+        <div class="menu-box">
+          <h1 class="game-title floating">✨ KAWAII CAT RUN ✨</h1>
+          <div class="cat-preview-box">
+            <div class="cat-preview-avatar"></div>
+          </div>
+          <button id="btn-start" class="btn-kawaii btn-bounce">
+            START GAME
+          </button>
+          <div class="controls-guide">
+            <p><strong>Controls:</strong></p>
+            <p>Space / Up Arrow / Screen Tap = Jump (Double Jump Available!)</p>
+            <p>P = Pause &nbsp;|&nbsp; R = Restart (Game Over)</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-pause" class="ui-layer ui-menu hidden">
+        <div class="menu-box">
+          <h2 class="menu-title">Game Paused</h2>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn-kawaii">RESUME</button>
+            <button id="btn-restart-pause" class="btn-kawaii btn-secondary">
+              RESTART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-gameover" class="ui-layer ui-menu hidden">
+        <div class="menu-box">
+          <h2 class="menu-title text-danger">GAME OVER</h2>
+          <div class="results-grid">
+            <div class="result-row">
+              <span>Final Score:</span>
+              <strong id="final-score">0</strong>
+            </div>
+            <div class="result-row">
+              <span>Coins Collected:</span>
+              <strong id="final-coins">0</strong>
+            </div>
+            <div class="result-row">
+              <span>Best Score:</span>
+              <strong id="final-best">0</strong>
+            </div>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-play-again" class="btn-kawaii btn-bounce">
+              PLAY AGAIN
+            </button>
+            <button id="btn-main-menu" class="btn-kawaii btn-secondary">
+              MAIN MENU
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
